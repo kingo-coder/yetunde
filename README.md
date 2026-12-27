@@ -12,6 +12,30 @@ uv add yetunde
 pip install yetunde
 ```
 
+To install the CLI globally as a `uv` tool:
+
+```bash
+uv tool install yetunde
+# or from a local checkout
+uv tool install .
+```
+
+## CLI Usage
+
+```bash
+# Download audio (defaults: --format mp3 --quality high)
+yetunde audio https://www.youtube.com/watch?v=dQw4w9WgXcQ
+yetunde audio --format flac --quality medium https://www.youtube.com/watch?v=dQw4w9WgXcQ
+
+# Download video with audio (defaults: --format mp4 --quality 1080p)
+yetunde video https://www.youtube.com/watch?v=dQw4w9WgXcQ
+yetunde video --format mkv --quality 720p https://www.youtube.com/watch?v=dQw4w9WgXcQ
+
+# Video-only (no audio), custom filename, playlists, or multiple URLs
+yetunde video --no-audio -o "clip.%(ext)s" https://www.youtube.com/watch?v=dQw4w9WgXcQ
+yetunde audio https://www.youtube.com/playlist?list=...
+```
+
 ## Usage
 
 ### Simple & Bulk Downloads
