@@ -4,36 +4,38 @@
 
 ## Installation
 
-You can install the package using `uv` (recommended) or `pip`:
+You can install the package directly from GitHub using `uv` (recommended) or `pip`:
 
 ```bash
-uv add yetunde
+uv add git+https://github.com/obaodelana/yetunde
 # or
-pip install yetunde
+pip install git+https://github.com/obaodelana/yetunde
 ```
 
 To install the CLI globally as a `uv` tool:
 
 ```bash
-uv tool install yetunde
-# or from a local checkout
-uv tool install .
+uv tool install git+https://github.com/obaodelana/yetunde
+# or run without installing globally
+uvx --from git+https://github.com/obaodelana/yetunde yetunde --help
 ```
+
+> **Note:** `ffmpeg` must be installed and available on your `PATH` for audio extraction and video/audio merging.
 
 ## CLI Usage
 
 ```bash
 # Download audio (defaults: --format mp3 --quality high)
-yetunde audio https://www.youtube.com/watch?v=dQw4w9WgXcQ
-yetunde audio --format flac --quality medium https://www.youtube.com/watch?v=dQw4w9WgXcQ
+yetunde audio "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+yetunde audio --format flac --quality medium "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
 
 # Download video with audio (defaults: --format mp4 --quality 1080p)
-yetunde video https://www.youtube.com/watch?v=dQw4w9WgXcQ
-yetunde video --format mkv --quality 720p https://www.youtube.com/watch?v=dQw4w9WgXcQ
+yetunde video "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+yetunde video --format mkv --quality 720p "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
 
 # Video-only (no audio), custom filename, playlists, or multiple URLs
-yetunde video --no-audio -o "clip.%(ext)s" https://www.youtube.com/watch?v=dQw4w9WgXcQ
-yetunde audio https://www.youtube.com/playlist?list=...
+yetunde video --no-audio -o "clip.%(ext)s" "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+yetunde audio "https://www.youtube.com/playlist?list=..."
 ```
 
 ## Usage
